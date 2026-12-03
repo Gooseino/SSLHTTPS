@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Saved page and helper scripts that are not part of the practical.
+library.htm
+library-helper-tmp/
