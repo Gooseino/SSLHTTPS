@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Работа с SSL и HTTPS</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#172334;background:#f1f5f9}
+body{margin:0;min-height:100vh;display:grid;place-items:center}
+main{max-width:640px;margin:24px;padding:48px;background:white;border-radius:22px;border:1px solid #e2e8f0;box-shadow:0 16px 48px #17233412}
+.tag{display:inline-block;padding:8px 13px;border-radius:999px;background:#e0f2fe;color:#075985;font-weight:bold;font-size:14px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:22px 0 14px}
+p{line-height:1.65;color:#475569}
+.status{display:flex;align-items:center;gap:10px;padding:17px;border-radius:12px;background:#f1f5f9;margin-top:26px;font-weight:bold}
+.dot{width:10px;height:10px;border-radius:50%;background:#64748b}
+.secure{background:#dcfce7;color:#166534}
+.secure .dot{background:#16a34a}
+@media(max-width:500px){main{padding:28px}}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">ПРАКТИЧЕСКАЯ РАБОТА</span>
+<h1>Работа с SSL и HTTPS</h1>
+<p>Тестовый сайт для проверки SSL-сертификата и защищённого соединения с веб-сервером.</p>
+<div class="status" id="status"><span class="dot"></span><span id="protocol">Проверка протокола...</span></div>
+<p>Этот сайт создан для демонстрации публикации веб-страницы и работы протокола HTTPS.</p>
+</main>
+<script>
+const secure=location.protocol==="https:";
+document.getElementById("status").classList.toggle("secure",secure);
+document.getElementById("protocol").textContent=secure?"Защищённое соединение — HTTPS":"Протокол: "+location.protocol.replace(":","").toUpperCase();
+</script>
+</body>
+</html>
